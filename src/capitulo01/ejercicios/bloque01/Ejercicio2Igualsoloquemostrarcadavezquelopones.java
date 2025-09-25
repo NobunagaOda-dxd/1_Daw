@@ -33,6 +33,7 @@ public class Ejercicio2Igualsoloquemostrarcadavezquelopones {
 		
 		System.out.println();
 		
+		
 		System.out.println("Introduce un numero doble:");
 		num3 = sc.nextDouble();
 		System.out.println("Tu numero doble es=  " + num3);

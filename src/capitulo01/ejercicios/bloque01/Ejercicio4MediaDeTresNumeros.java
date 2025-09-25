@@ -10,6 +10,7 @@ public class Ejercicio4MediaDeTresNumeros {
 		/*
 		 * 4.- Realiza un programa que muestre la media de tres números introducidos.
 		 * 
+		 * 
 		 * */
 		
 		Scanner sc = new Scanner(System.in);

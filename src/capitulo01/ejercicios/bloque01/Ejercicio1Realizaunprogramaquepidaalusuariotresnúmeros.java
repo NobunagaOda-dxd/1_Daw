@@ -36,7 +36,7 @@ public class Ejercicio1Realizaunprogramaquepidaalusuariotresnúmeros {
 		
 		System.out.println();
 		
-		System.out.println("Tus numeros son " + num1 +" " +num2 +" "+num3);
+		System.out.println("Tus numeros son  " + num1 +" " +num2 +" "+num3);
 		
 	
 	}

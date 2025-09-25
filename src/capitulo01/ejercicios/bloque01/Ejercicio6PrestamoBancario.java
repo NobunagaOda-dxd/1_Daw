@@ -30,8 +30,10 @@ public class Ejercicio6PrestamoBancario {
 	Capital = Cantidad de unidades monetarias de la hipoteca
 	N = Número de plazos mensuales de la hipoteca.
 
-	Se deben pedir al usuario los datos de Euribor (float), Diferencial (float), Capital (float) y 
-	Número de plazos mensuales para pagar la hipoteca (int). A partir de esos datos se debe calcular 
+	Se deben pedir al usuario los datos de Euribor (float), 
+	Diferencial (float), Capital (float) y 
+	Número de plazos mensuales para pagar la hipoteca (int). 
+	A partir de esos datos se debe calcular 
 	y mostrar al usuario el importe de la cuota mensual.
 			 * 
 			 * */
