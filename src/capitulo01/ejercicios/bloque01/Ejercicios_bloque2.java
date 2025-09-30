@@ -6,13 +6,13 @@ public class Ejercicios_bloque2 {
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
 		
-////			primerEjercicioIndicamayor();
-////			segundoEjerciciomuestraelmenor();
-////			tercerEjercicioPide5VariablesMuestralaMayor();
-////			cuartoejercicioPide5MuestraElMenor();
-//				quintoEjercicioPideymuestramenoresymayores();
-//				sextoEjercicioMuestrapares();
-//				septimoEjercicoMuestraparesaniveldebits();
+			primerEjercicioIndicamayor();
+			segundoEjerciciomuestraelmenor();
+			tercerEjercicioPide5VariablesMuestralaMayor();
+			cuartoejercicioPide5MuestraElMenor();
+			quintoEjercicioPideymuestramenoresymayores();
+			sextoEjercicioMuestrapares();
+			septimoEjercicoMuestraparesaniveldebits();
 	}
 		
 		
