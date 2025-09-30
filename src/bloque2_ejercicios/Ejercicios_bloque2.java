@@ -1,4 +1,4 @@
-package capitulo01.ejercicios.bloque01;
+package bloque2_ejercicios;
 import java.util.Scanner;
 
 public class Ejercicios_bloque2 {
