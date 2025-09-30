@@ -123,7 +123,7 @@ public class Ejercicios_bloque2 {
 		else if (num5 > num1 && num5 > num2 && num5 > num3 && num5 > num4 ) {
 			System.out.println("Tu numero mayor es = " +num5);
 		}else {
-			System.out.println("tus numeros son iguales" );
+			System.out.println("tus numeros mayores son iguales" );
 		}
 	}
 		public static void cuartoejercicioPide5MuestraElMenor() {
@@ -173,7 +173,7 @@ public class Ejercicios_bloque2 {
 			else if (num5 < num1 && num5 < num2 && num5 < num3 && num5 < num4 ) {
 				System.out.println("Tu numero menor es = " +num5);
 			}else {
-				System.out.println("tus numeros son iguales" );
+				System.out.println("tus numeros menores son iguales" );
 				}
 			
 	}
