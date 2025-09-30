@@ -186,7 +186,7 @@ public class Ejercicios_bloque2 {
 		 *  */
 		public static void quintoEjercicioPideymuestramenoresymayores() {
 		
-Scanner sc = new Scanner(System.in);
+			Scanner sc = new Scanner(System.in);
 			
 			int num1;
 			int num2;

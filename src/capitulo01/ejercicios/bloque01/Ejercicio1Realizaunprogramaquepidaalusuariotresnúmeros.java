@@ -20,6 +20,7 @@ public class Ejercicio1Realizaunprogramaquepidaalusuariotresnúmeros {
 		float num2;
 		double num3;
 		
+		
 		System.out.println("Introduce un numero entero = ");
 		
 		num1 = sc.nextInt();
