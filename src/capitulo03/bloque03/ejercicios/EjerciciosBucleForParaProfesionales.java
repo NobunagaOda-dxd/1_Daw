@@ -2,6 +2,7 @@ package capitulo03.bloque03.ejercicios;
 
 import java.util.Scanner;
 
+
 public class EjerciciosBucleForParaProfesionales {
 
 public static void main(String[] args) {
@@ -56,61 +57,72 @@ public static void main(String[] args) {
 //		El valor 0 (cero) no debe tenerse en cuenta.
 		
 		Scanner sc = new Scanner(System.in);
-		
-		int num = 1;
-		int mayor = 0;
-		int menor = 0;
-		int acumula;
-		int contador = 0;
-		acumula = menor;
-		
-		for (int i = 1; num !=0; i++) {
-			System.out.print("Introduce tu "+i+" numero (introduce 0 para salir) = ");
-			num = sc.nextInt();
-			
-			if (num > mayor) {
-				mayor = num;
-			}else if (num < menor && menor > 0) {
-				menor = num;
-				
-			}
-			
-		}
-		
-		
-			System.out.println("Tu mayor numero es = " +mayor );
-			System.out.print("Tu menor numero es = " +menor);
-			
-		
-		
-		
-		
-	}
+        int num;
+        int mayor = 0;
+        int menor = 0;
+        boolean primero = true; 
+
+
+        while (true) {
+            System.out.print("Introduce un número (0 para salir): ");
+            num = sc.nextInt();
+
+            if (num == 0) {
+                break;
+            }
+            
+            if (primero) {
+                mayor = num;
+                menor = num;
+                primero = false;
+            } else {
+            	
+                if (num > mayor) {
+                    mayor = num;
+                }
+                if (num < menor) {
+                    menor = num;
+                }
+            }
+        }
+
+        if (primero) {
+            System.out.println("No se introdujeron números válidos.");
+        } else {
+            System.out.println("Tu número mayor es: " + mayor);
+            System.out.println("Tu número menor es: " + menor);
+        }
+
+    }
+
 	
 	public static void tercerEjercicioTablaDeMultiplicar() {
 		
 //		3º.- Realiza un ejercicio que pida números al usuario, hasta que uno de ellos sea 0 (cero). 
 //		Para cada número introducido se debe mostrar en pantalla su tabla de multiplicar, desde el 0 (cero) hasta el 10.
 		
-		Scanner sc = new Scanner(System.in);
+
+		        Scanner sc = new Scanner(System.in);
+		        int num = 0;
+
+		     while (true) {
+				System.out.print("Introduce un numero (0 para terminar) = ");
+				num = sc.nextInt();
+				if (num == 0) {
+					System.out.print("Tu programa a terminado");
+					break;
+				}
+			
+		     
+		     for (int i = 1; i <= 10; i++) {
+					System.out.println(i + " x " + num + " = " + (i * num));
+				}
+		     System.out.println();
+		     }
+
+		    }
 		
-		int num;
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-	}
+	
 	
 	public static void cuartoEjercicioPositivosYNegativos() {
 		
