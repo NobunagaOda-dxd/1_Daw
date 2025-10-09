@@ -46,10 +46,12 @@ public static void main(String[] args) {
 		}
 		System.out.println("Tu suma de numeros es = "+suma);
 		System.out.print("Tu media de numeros es = "+acumula);
-		
-
 				
 	}
+	
+	/**
+	 * 
+	 */
 
 	public static void segundoEjercicioMostrarMayoryMenor () {
 //		2º.- Realiza un ejercicio que pida números al usuario hasta que este introduzca el 0 (cero). Al finalizar el ejercicio se debe imprimir en pantalla 
@@ -94,7 +96,10 @@ public static void main(String[] args) {
         }
 
     }
-
+	
+	/**
+	 * 
+	 */
 	
 	public static void tercerEjercicioTablaDeMultiplicar() {
 		
@@ -123,6 +128,9 @@ public static void main(String[] args) {
 		    }
 		
 	
+	/**
+	 * 
+	 */
 	
 	public static void cuartoEjercicioPositivosYNegativos() {
 		
@@ -136,22 +144,19 @@ public static void main(String[] args) {
 		int numneg = 0;
 		int numpos = 0;
 		
-	for (int i = 1; num != 0; i++) {
-		System.out.print("Introduce el " + i +" numero (con 0 sales) =");
-		num = sc.nextInt();
+		for (int i = 1; num != 0; i++) {
+			System.out.print("Introduce el " + i +" numero (con 0 sales) =");
+			num = sc.nextInt();
 		
-		if (num > 0) {
-			numpos = numpos + 1;
-			
-		}else if (num < 0) {
-			numneg = numneg + 1;
+				if (num > 0) {
+				numpos = numpos + 1;
+				
+			}else if (num < 0) {
+				numneg = numneg + 1;
+			}
 		}
-				}
 		System.out.println("Tus numeros positivo "+numpos);
 		System.out.println("Tus numeros negativos "+numneg);
-		
-		
-		
 		
 		
 		  

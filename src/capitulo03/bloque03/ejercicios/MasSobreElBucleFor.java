@@ -41,6 +41,10 @@ public static void main(String[] args) {
 		System.out.print("Tu media es = "+num1);
 				
 	}
+	
+	/**
+	 * 
+	 */
 
 	public static void segundoEjercicioMayorMenor () {
 //		2º.- Mayor y menor de una cantidad de números dada por el usuario. 
@@ -52,7 +56,7 @@ public static void main(String[] args) {
 		int mayor = 0;
 		int menor = 0;
 		int contador;
-		int acumula ;
+		
 		
 		System.out.print("Introduce cuantos numeros quieres pedir = ");
 		contador = sc.nextInt();
@@ -79,6 +83,10 @@ public static void main(String[] args) {
 		
 	}
 	
+	
+	/**
+	 * 
+	 */
 	public static void tercerEjercicioMultiplos() {
 		
 //		3º.- Ejercicio que obtenga todos los múltiplos de un número introducido por el usuario. 
@@ -96,15 +104,13 @@ public static void main(String[] args) {
 			int multiplo = num*i;
 			System.out.println("Tus multiplos menores de 100 son = "+multiplo);
 
-		}
-		
-		
-		
-		
-		
-		
+		}		
 	}
 	
+	
+	/**
+	 * 
+	 */
 	public static void cuartoEjercicioMultiplosLimitaUsuario() {
 		
 //		4º.- Reforma el ejercicio anterior, para que el límite sea también introducido por el usuario.
