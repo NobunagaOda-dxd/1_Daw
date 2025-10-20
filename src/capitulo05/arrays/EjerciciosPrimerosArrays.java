@@ -1,6 +1,5 @@
 package capitulo05.arrays;
 
-import java.util.Iterator;
 import java.util.Random;
 import java.util.Scanner;
 

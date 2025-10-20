@@ -9,7 +9,7 @@ public class PrimeraPrueba {
 public static void main(String[] args) {
 		
 		
-		primerEjerciciosumadeNnumerosPrimos();
+//		primerEjerciciosumadeNnumerosPrimos();
 //		segundoEjerciciodeterminaSiUnNumeroEsPerfecto();
 //		tercerEjercicioEncuentraelNterminodeFibonacci();
 //		cuartoEjercicioEncuentraLaCantidadDeNumerosPrimosDeUnArray();
@@ -25,38 +25,25 @@ public static void main(String[] args) {
 //como haya indicado el usuario. Por ejemplo, si el usuario indica “5”, debes mostrar en la consola los
 //valores “1 2 3 5 7”, siendo estos los cinco primeros números primos.
 		
-				Scanner sc = new Scanner(System.in);
-				int cantidad_primos = 0;
-				boolean esPrimo = true;
-				int posicion;
-				int numero = 1;
 				
-				
-				System.out.print("Introduce cuantos numeros primos quieres mostrar = ");
-				posicion = sc.nextInt();
+		Scanner sc = new Scanner(System.in);
+		int num ;
+		boolean esprimo = true;
 		
 		
-				while(cantidad_primos < posicion) {
-					
-					numero++;
-					
-					for(int i = 2; i < numero; i++) {
-						if (numero % i == 0) {
-		                    esPrimo = false;
-		                    break; 
-		                }
-					}
-					
-				}
+		System.out.println("Introduce el limite maximo");
+		num = sc.nextInt();
+		
+		for (int i = 1; i <= num; i++) {
+			esprimo = true;
 			
-	
-				if (esPrimo) {
-					cantidad_primos++;
-	                numero++;
-	            }
-			
-			
-			
+			if (num % i == 0) {
+				esprimo = false;
+				break;
+			}
+			num++;
+		}
+				
 			
 		}
 			
@@ -69,9 +56,30 @@ public static void main(String[] args) {
 ////		b. (1.95 puntos) Determinar si un número es perfecto. Un número es perfecto cuando es igual a la suma
 //		de sus divisores. Debes pedir un número al usuario e indicar, en consola, si el número del usuario es
 //		perfecto o no lo es.
-
-	}
-    
+		
+		
+		Scanner sc = new Scanner(System.in);
+		int	num;
+		int suma = 0;
+		
+		System.out.print("introduce el numero que quieres conocer que es perfecto = ");
+		num = sc.nextInt();
+		
+				
+            for (int i = 1; i < num; i++) {
+                if (num % i == 0) {
+                    suma = suma + i;
+                }
+            }
+            
+            if (suma == num) {
+                System.out.println("Tu número es perfecto: " + num);
+            }
+            else {
+				System.out.println("Tu numero no es perfecto");
+			}
+            
+        }
 	
 	/**
 	 * 
@@ -120,33 +128,34 @@ public static void main(String[] args) {
 //		debes mostrarlo dos veces y contarlo dos veces.
 		
 
-		Scanner sc = new Scanner(System.in);
-		int num2 = 0;
-		
+		int numeros[] = new int [100];
 		Random rand = new Random();
+		boolean esprimo = true;
+		int contador = 0;
 		
-		int num = rand.nextInt(1,101);
+		for (int i = 0; i < numeros.length; i++) {
+			numeros[i] = rand.nextInt(0 , 100);
+		}
 		
 		
-		
-		while (num != num2) {
-			System.out.print("Introduce el numero que crees que es = ");
-			num2 = sc.nextInt();
+		for (int i = 0; i < numeros.length; i++) {
+			esprimo = true;
+			int divisor = 2;
 			
-			if (num2 < num) {
-				System.out.println("El numero es mayor");
-			}else {
-				if (num2 > num) {
-					System.out.println("El numero es menor");
-				}
+			if (numeros[i] % divisor == 0) {
+				esprimo = false;
+				break;
 			}
+			divisor++;
+			
+			if (esprimo) {
+				System.out.println("Numeros primos = " + numeros[i]);
+				contador++;
+			}    
 			
 		}
-		if (num2 == num) {
-			System.out.print("Has acertado = "+num2);
-		}
-	
-		  
+		
+		System.out.println("Hay " + contador + " Numeros primos en el array");
 	}
 	
 	/**
@@ -161,24 +170,22 @@ public static void main(String[] args) {
 //		“9876” tiene “4” dígitos.
 
 
-		  Scanner sc = new Scanner(System.in);
-	        
-	        System.out.print("Introduce el número de filas del triángulo de Pascal: ");
-	        int n = sc.nextInt();
-	        
-	        
-	        for (int i = 0; i < n; i++) {
-	            int num = 1; 
-	            for (int j = 0; j <= i; j++) {
-	                System.out.print(num + " ");
-	                num = num * (i - j) / (j + 1);
-	            }
-	            System.out.println();
-	        }
+		Random rand = new Random();  
+		int contador = 0;
+		int num = rand.nextInt(0 ,10000);
+		int suma = 0;
 		
+		System.out.print("Tu numero es = " +num);
+		System.out.println();
 		
+		int i ;
+		for (i = 0; num > 0; i++) {
+			suma += num % 10;
+			num = num / 10;
+		}
 		
-		  
+		System.out.print("Y tiene estos digitos " + i);
+		
 	}
 	
 	/**
@@ -192,26 +199,93 @@ public static void main(String[] args) {
 //		pedido al usuario. Si el usuario indica un número menor que “1” o mayor que “6” debes volver a pedirle al
 //		usuario que introduzca un valor válido.
 
-
-			  Scanner sc = new Scanner(System.in);
-		        
-		        System.out.print("Introduce el número de filas del triángulo de Pascal: ");
-		        int n = sc.nextInt();
-		        
-		        
-		        for (int i = 0; i < n; i++) {
-		            int num = 1; 
-		            for (int j = 0; j <= i; j++) {
-		                System.out.print(num + " ");
-		                num = num * (i - j) / (j + 1);
-		            }
-		            System.out.println();
-		        }
+		Scanner sc = new Scanner(System.in);
+		int dado [] = new int [10];	  
+		int opcion ;
+		int contador1 = 0;
+		int contador2 = 0;
+		int contador3 = 0;
+		int contador4 = 0;
+		int contador5 = 0;
+		int contador6 = 0;
+		Random rand = new Random();
 			
+	
+		for (int i = 0; i < dado.length; i++) {
+			dado[i] = rand.nextInt(1,6);
 			
-			
-			  
 		}
+		
+		
+		
+		for (int i = 0; i < dado.length; i++) {
+			if (dado[i] == 1) {
+				contador1 = contador1 +1;
+			}
+			
+			if (dado[i] == 2) {
+				contador2 = contador2 +1;
+			}
+			
+			if (dado[i] == 3) {
+				contador3 = contador3 +1;
+			}
+			
+			if (dado[i] == 4) {
+				contador4 = contador4 +1;
+			}
+			
+			if (dado[i] == 5) {
+				contador5 = contador5 +1;
+			}
+			
+			if (dado[i] == 6) {
+				contador6 = contador6 +1;
+			}
+		}
+		
+		
+		
+		System.out.println("Menú\n"
+				+ "1.- Numeros de 1\n"
+				+ "2.- Numeros de 2\n"
+				+ "3.- Numeros de 3\n"
+				+ "4.- Numeros de 5\n"
+				+ "5.- Numeros de 6\n");
+		
+		
+		System.out.print("Selecciona opcion = " );
+		opcion = sc.nextInt();			
+				
+		
+			
+		switch (opcion) {
+		case 1:
+			System.out.print("Cuantas veces que se ha repetido el 1 es = "+contador1);
+			break;
+		case 2:
+			System.out.print("Cuantas veces que se ha repetido el 2 es = "+contador2);
+			break;
+		case 3:
+			System.out.print("Cuantas veces que se ha repetido el 3 es = "+contador3);
+			break;
+		case 4:
+			System.out.print("Cuantas veces que se ha repetido el 4 es = "+contador4);
+			break;
+		case 5:
+			System.out.print("Cuantas veces que se ha repetido el 5 es = "+contador5);
+			break;
+		case 6:
+			System.out.print("Cuantas veces que se ha repetido el 6 es = "+contador6);
+			break;
+		default:
+			System.out.println("Esa opción no esta recogida en el menu");
+			return;
+		}
+		
+		
+			  
+	}
 	
 	
 	
