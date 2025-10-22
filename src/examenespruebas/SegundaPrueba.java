@@ -242,7 +242,7 @@ public static void main(String[] args) {
 		}
 		
 		System.out.print("La media de los numeros multiplos de 5 = " + acumulitivo);
-		System.out.println();
+		System.out.println(); 
 		System.out.print("La media de los numeros impares = " + acumula);
 		
 		
