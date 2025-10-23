@@ -8,8 +8,8 @@ public class Tercera_Prueba {
 public static void main(String[] args) {
 		
 		
-//		primerEjerciciosumadeNnumerosPrimos();
-//		segundoEjerciciodeterminaSiUnNumeroEsPerfecto();
+//		eliminaduplicados();
+		segundoEjerciciodeterminaSiUnNumeroEsPerfecto();
 //		tercerEjercicioEncuentraelNterminodeFibonacci();
 //		QuintoEjercicioCantidadDeDigitosNumeroAleatorio();
 //		SextoEjercicioTirarundado();
@@ -17,7 +17,7 @@ public static void main(String[] args) {
 	}
 
 	
-	public static void primerEjerciciosumadeNnumerosPrimos() {
+	public static void eliminaduplicados() {
 ////		a. (1.95 puntos) Eliminar Duplicados. Escribe un programa que elimine los elementos duplicados de un
 //		array de números enteros. El array tendrá una longitud de 100 y debe tener valores comprendidos entre
 //		0 y 100.
@@ -51,20 +51,21 @@ public static void main(String[] args) {
 		for (int i = 0; i < numeros.length; i++) {
 			numeros[i] = rand.nextInt(0,10);
 			System.out.print(+numeros[i] + " , ");
-			mayor = numeros[i];
-			num = numeros[i];
+			if (numeros[i] > mayor) {
+				mayor = numeros[i];
+			}
+			
+			
+			;
 		}
 		
 		for (int i = 0; i < numeros.length; i++) {
-			if (mayor < numeros[i]) {
-				mayor = numeros[i];
-				
-			}else if ( mayor > num) {
+			if ( num < mayor && numeros[i] > num) {
 				num = numeros[i];
 			}
 		}
 		
-		System.out.print("El segundo mayor es = "+num);
+		System.out.println("El segundo mayor es = "+ num);
 		
       }
 	
@@ -111,11 +112,12 @@ public static void main(String[] args) {
 		int a = 0;
 		int b = 1;
 		int c = 0;
-	
+		int contador = 0;
+		
 		System.out.print("Introduce el numero de fibonacci que quieres que te muestre = ");
 		num = sc.nextInt();
 		
-		for (int i = 1; i <= num; i++) {
+		for (int i = 1;  contador < num; i++) {
 			
 			a = b;
 			b = c;
@@ -123,6 +125,7 @@ public static void main(String[] args) {
 			
 			if (c % 2==0) {
 				System.out.println("tu numero de fibonacci par es = "+c);
+				contador++;
 			}
 		}	
 	
@@ -203,7 +206,7 @@ public static void main(String[] args) {
 			
 		}
 		
-		System.out.println("Tu suma de factoriales = " +suma);
+		System.out.println("Tu suma de factoriales = " + suma);
 		
 		/**
 		 * 
