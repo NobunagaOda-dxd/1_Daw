@@ -16,11 +16,8 @@ public class InvertirContenidoDePalabras {
 		
 		String str1 = CambioDeMayusculasAMinusculas(str);
 		
-		CambioDeMayusculasAMinusculas(str);
-	        
-        String palabraMasGrande = invertirPalabras(str1);
-	        
-        System.out.println("Tu palabra más grande es = " + palabraMasGrande);
+		CambioDeMayusculasAMinusculas(str);      
+		invertirPalabras(str1);
 	}
 	
 	/**
@@ -43,7 +40,7 @@ public class InvertirContenidoDePalabras {
 	}	
 
 	
-	 public static String invertirPalabras(String str1) {
+	 public static void invertirPalabras(String str1) {
 	        String palabraActual = "";
 	        String invertida1= "";
 	        String invertida = "";
@@ -56,11 +53,11 @@ public class InvertirContenidoDePalabras {
 	            }
 	            else if (c == ' ') {
 	            	invertida += palabraActual;
-					palabraActual = " ";
-				}
+	            	palabraActual = "";
+				} 
+	            
 	            
 	        }   
-	        
-	        return invertida;
+	        System.out.println(palabraActual + " " + invertida);
 	    }
 	}
