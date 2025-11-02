@@ -15,7 +15,7 @@ public class MetodoQueCuenteCaracteresYnoEspacios {
 		System.out.print("Introduce tu cadena de caracteres = ");
 		str = sc.nextLine();
 		
-		contarcaracteres(str);
+		contarpalabras(str);
 		
 	}
 	
@@ -24,19 +24,17 @@ public class MetodoQueCuenteCaracteresYnoEspacios {
 	 * @param str
 	 */
 
-	public static void  contarcaracteres (String str) {
+	public static void  contarpalabras (String str) {
 		int contadorCarac = 0;
 		
 		for (int i = 0; i < str.length(); i++) {
-			int codigo = (int) str.charAt(i);
-			if (codigo >= 65 && codigo <= 90 || codigo >= 97 && codigo <= 122 ) {
+			if (str.charAt(i) == ' ') {
 				contadorCarac++;
-			}
+			} 
 		}
 		
-		System.out.println("Tu palabra = " + str );
 		System.out.println();
-		System.out.print("Tiene este numero de caracteres = "+ contadorCarac);
+		System.out.print("Tiene este numero de palabras = "+ contadorCarac);
 	}
 	
 
