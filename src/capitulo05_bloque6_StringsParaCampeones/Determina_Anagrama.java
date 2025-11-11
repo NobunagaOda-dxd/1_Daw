@@ -57,11 +57,23 @@ public class Determina_Anagrama {
 	public static boolean ResuelveAnagrama(String str1 , String str2) {
 		boolean esAnagrama = true;
 		
+		for (int i = 0; i < str2.length(); i++) {
+			char actual = str2.charAt(i);
+			if (str1.indexOf(actual) == -1) {
+				esAnagrama = false;
+				break;
+				
+				
+			}
+		}
+		
 		for (int i = 0; i < str1.length(); i++) {
 			char actual = str1.charAt(i);
 			if (str2.indexOf(actual) == -1) {
 				esAnagrama = false;
 				break;
+				
+				
 			}
 		}
 		
