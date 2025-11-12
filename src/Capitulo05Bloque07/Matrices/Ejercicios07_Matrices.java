@@ -2,6 +2,7 @@ package Capitulo05Bloque07.Matrices;
 
 import java.util.Iterator;
 import java.util.Random;
+import java.util.Scanner;
 
 public class Ejercicios07_Matrices {
 	
@@ -19,12 +20,10 @@ public class Ejercicios07_Matrices {
 //        - Crea un método que pida al usuario un número de fila sobre la matriz. Debes crear una matriz igual a la original pero eliminando el número de fila que el usuario ha especificado.
 	
 	public static void main(String[] args) {
-		int m[][] = new int[][] {{1, 1 , 1 , 1 ,0},
-								{1, 1 , 1 , 1 , 0},
-								{1, 1, 1, 1 , 1},
-								{1, 1, 1, 1 , 0},
-								{1, 1, 1, 1 , 0}};
-//		InizialiceMatriz(m);
+		int m[][] = new int[5][5];
+								
+								;
+		InizialiceMatriz(m);
 		MuestraMatriz(m);
 		boolean espositiva = EsmatrizPositiva(m);
 		
@@ -60,22 +59,33 @@ public class Ejercicios07_Matrices {
 			System.out.println("No es dispersa");
 
 		}
+		pasarElementosaArray(m);
 		
-		pasarelementosaArray(m);
+		boolean EsSimetrica = MatrizEsSimetrica(m);
 		
+		if (EsSimetrica) {
+			System.out.println("Es simetrica");
+		}else if (EsSimetrica == false){
+			System.out.println("No es simetrica");
 
+		}
+		
+		 MatrizTraspuesta(m);
+		 MatrizOpuesta(m);
+		 MatrizEliminaFila(m);
+		 
 	}
 	
-//	public static void InizialiceMatriz(int m[][]) {
-//		Random rand = new Random();
-//		for (int i = 0; i < m.length; i++) {
-//			for (int j = 0; j < m[i].length; j++) {
-//				m[i][j] =  rand.nextInt(-10,100);
-//			}
-//		}
+	public static void InizialiceMatriz(int m[][]) {
+		Random rand = new Random();
+		for (int i = 0; i < m.length; i++) {
+			for (int j = 0; j < m[i].length; j++) {
+				m[i][j] =  rand.nextInt(-10,100);
+			}
+		}
 		
 		
-//	}
+	}
 	
 /**
  * 	
@@ -177,20 +187,137 @@ public class Ejercicios07_Matrices {
  * @param m
  */
 	
-	public static void pasarelementosaArray(int m[][]) {
+	public static void pasarElementosaArray(int m[][]) {
+		int filas = 0;
+		for (int i = 0; i < m.length; i++) {
+			for (int j = 0; j < m[i].length; j++) {
+				filas++;
+			}
+		}
 		
-		int array[] = new int[m.length];
-		
+		int array[] = new int[filas];
 		for (int i = 0; i < m.length; i++) {
 			for (int j = 0; j < m[i].length; j++) {
 				array[i] = m[i][j];
 				System.out.print(array[i] + "  ");
 			}
 		}
+		
+		
+		System.out.println();
 	}
 	
 	/**
 	 * 
 	 */
 	
+	public static boolean MatrizEsSimetrica(int m[][]) {
+		boolean matrizEsSimetrica = true;
+		double contadorI = 0;
+		double contadorJ = 0;
+		for ( int i = 0; i < m.length; i++) {
+			contadorI++;
+			for (int j = 0; j < m[i].length; j++) {
+				 contadorJ++;
+			}
+		}
+		if (contadorJ / contadorI == contadorI) {
+			return true;
+		}else {
+			return false;
+		}
+	}
+	
+	public static void MatrizTraspuesta(int m[][]) {
+		int columnas = m[0].length;
+		int filas = m.length;
+		int traspuesta[][] = new int [columnas][filas];
+		
+		
+		for (int i = 0; i < m.length; i++) {
+			for (int j = 0; j < m[i].length; j++) {
+				traspuesta[j][i] = m[i][j];
+			}
+		}
+		
+		for (int i = 0; i < traspuesta.length; i++) {
+			for (int j = 0; j < traspuesta[i].length; j++) {
+				System.out.print(traspuesta[i][j] + " ");
+			}
+			System.out.println();
+		}
+		
+	System.out.println();
+	}
+		
+	/**
+	 * 		
+	 * @param m
+	 */
+	
+	public static void MatrizOpuesta(int m[][]) {
+		int columnas = m[0].length;
+		int filas = m.length;
+		int opuesta[][] = new int [filas][columnas];
+		
+		for (int i = 0; i < m.length; i++) {
+			for (int j = 0; j < m[i].length; j++) {
+				opuesta[i][j] = m[i][columnas -1 -j];
+			}
+		}
+		/**
+		 * 
+		 */
+		for (int i = 0; i < opuesta.length; i++) {
+			for (int j = 0; j < opuesta[i].length; j++) {
+				System.out.print(opuesta[i][j] + " ");
+			}
+			System.out.println();
+		}
+	}
+	
+	/**
+	 * 
+	 * @param m
+	 */
+	
+	public static void MatrizEliminaFila(int m[][]) {
+		Scanner sc = new Scanner(System.in);
+		int columnas = m[0].length;
+		int filas = m.length;
+		int suprime[][] = new int [filas][columnas];
+		int num ;
+		
+		System.out.print("Introduce el numero de filas que quieres eliminar = ");
+		num = sc.nextInt();
+		System.out.println();
+		
+		for (int i = 0; i < m.length; i++) {
+			if (i == num) {
+				i++;
+			}
+			for (int j = 0; j < m[i].length; j++) {
+				suprime[i][j] = m[i][j];
+			}
+		}
+		
+		for (int i = 0; i < suprime.length; i++) {
+			for (int j = 0; j < suprime[i].length; j++) {
+				System.out.print(suprime[i][j] + " ");
+			}
+			System.out.println();
+		}
+		
+	
+	}
+	
+	
+	
+		
 }
+	
+	
+	
+	
+	
+
