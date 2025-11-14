@@ -25,91 +25,123 @@ public class Juego_3_En_Raya {
 //		int cambiarTurno(int turno)
 //		main(String[] args)
 	
-	public static void main(String[] args) {
+	 public static void main(String[] args) {
+	        Scanner sc = new Scanner(System.in);
 
-		int tablero[][] = new int[3][3];
-		int turno = 1;
-		
-		inicializarTablero(tablero);
-		imprimirTablero(tablero);
-		validarTurno(turno);
-		turnoDeJugadores(turno , tablero);
-		
-		
-		
-	}
-	
-	public static void inicializarTablero(int tablero[][]) {
-		for (int i = 0; i < tablero.length; i++) {
-			for (int j = 0; j < tablero[i].length; j++) {
-				tablero[i][j] = 0;
-			}
-		}
-		
-		
-	}
-	
-	/**
-	 * 
-	 * @param m
-	 */
-	
-	public static void imprimirTablero(int tablero[][]) {
-	    System.out.println("===== TABLERO DE 3 EN RAYA =====");
-	    System.out.println();
+	        int tablero[][] = new int[3][3];
+	        int turno = 1;
+	        boolean fin = false;
 
-	    for (int i = 0; i < tablero.length; i++) {
-	        if (i > 0) {
-	            System.out.println("---+---+---");
+	        inicializarTablero(tablero);
+
+	        while (!fin) {
+
+	            imprimirTablero(tablero);
+	            System.out.println("Turno del jugador " + turno);
+
+	            int fila = 0;
+	            int columna = 0;
+	            boolean valido = false;
+
+	            while (!valido) {
+	                System.out.print("Introduce fila (1-3): ");
+	                fila = sc.nextInt();
+	                System.out.print("Introduce columna (1-3): ");
+	                columna = sc.nextInt();
+
+	                if (esMovimientoValido(tablero, fila, columna)) {
+	                    valido = true;
+	                } else {
+	                    System.out.println("Movimiento inválido. La casilla está ocupada o fuera de rango.");
+	                }
+	            }
+
+	            realizarMovimiento(tablero, fila, columna, turno);
+
+	            if (haGanadoJugador(tablero, turno)) {
+	                imprimirTablero(tablero);
+	                System.out.println("¡Ha ganado el jugador " + turno + "!");
+	                fin = true;
+	            }
+	            else if (hayEmpate(tablero)) {
+	                imprimirTablero(tablero);
+	                System.out.println("Empate. No quedan casillas libres.");
+	                fin = true;
+	            }
+	            else {
+	                turno = cambiarTurno(turno);
+	            }
 	        }
 
-	        for (int j = 0; j < tablero[i].length; j++) {
-	            if (j > 0) System.out.print(" | ");
+	    }
 
-	            System.out.print(" " + tablero[i][j] + " ");
+
+	    public static void inicializarTablero(int tablero[][]) {
+	        for (int i = 0; i < tablero.length; i++) {
+	            for (int j = 0; j < tablero[i].length; j++) {
+	                tablero[i][j] = 0; 
+	            }
+	        }
+	    }
+
+	    public static void imprimirTablero(int tablero[][]) {
+	        System.out.println();
+	        System.out.println("    1   2   3");
+	        for (int i = 0; i < 3; i++) {
+	            System.out.print((i + 1) + " ");
+	            for (int j = 0; j < 3; j++) {
+
+	                int valor = tablero[i][j];
+	                System.out.print(" " + valor + " ");
+
+	                if (j < 2) System.out.print("|");
+	            }
+	            System.out.println();
+	            if (i < 2) System.out.println("   ---+---+---");
 	        }
 	        System.out.println();
 	    }
 
-	    System.out.println();
-	    System.out.println("===============================");
-	}
+	    public static boolean esMovimientoValido(int tablero[][], int fila, int columna) {
+	        if (fila < 1 || fila > 3 || columna < 1 || columna > 3) return false;
+	        return tablero[fila - 1][columna - 1] == 0;
+	    }
 
-	
-	public static int validarTurno(int turno) {
-		turno++;
-		if (turno == 3) {
-			turno = 1;
-		}
-		
-		return turno;
-	}
-	
-	public static void turnoDeJugadores(int turno, int tablero[][]) {
-		Scanner sc = new Scanner(System.in);
-		int x = 0;
-		int y = 0;
-		for (int i = 0; i < tablero.length; i++) {
-			for (int j = 0; j < tablero[i].length; j++) {
-				if (turno == 1) {
-					System.out.print("turno del jugador "+ turno);
-					System.out.println();
-					System.out.print("Introduce cordenadas en el eje x = ");
-					j = sc.nextInt();
-					System.out.print("Introduce cordenadas en el eje y = ");
-					i = sc.nextInt();
-				}
-				
-				
-				
-			}
-		}
-		
-		
-		
-		
-	}
+	    public static void realizarMovimiento(int tablero[][], int fila, int columna, int jugador) {
+	        tablero[fila - 1][columna - 1] = jugador;
+	    }
 
+	    public static boolean haGanadoJugador(int tablero[][], int jugador) {
 
-	
-}
+	        for (int i = 0; i < 3; i++) {
+	            if (tablero[i][0] == jugador && tablero[i][1] == jugador && tablero[i][2] == jugador)
+	                return true;
+	        }
+
+	        for (int j = 0; j < 3; j++) {
+	            if (tablero[0][j] == jugador && tablero[1][j] == jugador && tablero[2][j] == jugador)
+	                return true;
+	        }
+
+	        if (tablero[0][0] == jugador && tablero[1][1] == jugador && tablero[2][2] == jugador)
+	            return true;
+
+	        if (tablero[0][2] == jugador && tablero[1][1] == jugador && tablero[2][0] == jugador)
+	            return true;
+
+	        return false;
+	    }
+
+	    public static boolean hayEmpate(int tablero[][]) {
+	        for (int i = 0; i < 3; i++) {
+	            for (int j = 0; j < 3; j++) {
+	                if (tablero[i][j] == 0) return false;
+	            }
+	        }
+	        return true;
+	    }
+
+	    public static int cambiarTurno(int turno) {
+	        return (turno % 2) + 1;  
+	    }
+	}
