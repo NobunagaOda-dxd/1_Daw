@@ -37,7 +37,6 @@ public class Juego_3_En_Raya {
 		
 		
 		
-		
 	}
 	
 	public static void inicializarTablero(int tablero[][]) {
