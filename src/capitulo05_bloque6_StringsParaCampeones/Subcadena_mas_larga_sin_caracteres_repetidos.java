@@ -1,5 +1,7 @@
 package capitulo05_bloque6_StringsParaCampeones;
 
+import java.util.Scanner;
+
 public class Subcadena_mas_larga_sin_caracteres_repetidos {
 	
 //	6.- ¡DESAFÍO!. Subcadena más larga sin caracteres repetidos.
@@ -9,11 +11,37 @@ public class Subcadena_mas_larga_sin_caracteres_repetidos {
 //	public static int longitudSubcadenaSinRepetidos(String s)
 	
 	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		String str;
 		
+		System.out.print("Introduce la cadena que quieres comprobar = ");
+		str = sc.nextLine();
+		System.out.println();
 		
+		int mayor = comprobarCadenaMasLarga(str);
+		System.out.println("Tu cadena mayor es = " + mayor);
+	}
+	
+	public static int comprobarCadenaMasLarga(String str) {
+		int cuenta = 0;
+		int mayornum = 0;
 		
-		
-		
+		for (int i = 0; i < str.length(); i++) {
+			String actual = "";
+			for (int j = i; j < str.length(); j++) {
+				char c = str.charAt(j);
+				if (actual.indexOf(c) != -1) {
+					break;
+				}
+				actual += c;
+				cuenta = actual.length();
+				if (cuenta > mayornum) {
+					mayornum = cuenta;
+				}
+			}
+			
+		}
+		return mayornum;
 	}
 
 }
