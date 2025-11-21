@@ -58,10 +58,5 @@ public class IgualQueElAnteriorPeroRellenar01 {
 		System.out.println();
 	}
 	
-	/**
-	 * 
-	 * @param m
-	 */
-	
 	
 }
