@@ -46,15 +46,15 @@ public class SumaDeElementosDiagonalSecundaria {
 	 */
 	
 	public static void SumadedigitosdeDiagonalSecundaria(int m[][]) {
-		int actual = 5;
+		
 		int sumadiagonalinferior = 0;
 		for (int i = 0; i < m.length; i++) {
+			int actual = m.length - 1 - i;
 			for (int j = 0; j < m[i].length; j++) {
 				if (actual == j) {
 				sumadiagonalinferior += m[i][j];	
 				}
 			}
-			actual--;
 		}
 		System.out.println("Tu suma de diagonal inferior es = "+sumadiagonalinferior);
 	}
