@@ -13,7 +13,7 @@ public static void main(String[] args) {
 //		segundoEjerciciodeterminaSiUnNumeroEsPerfecto();
 //		tercerEjercicioEncuentraelNterminodeFibonacci();
 //		cuartoEjercicioEncuentraLaCantidadDeNumerosPrimosDeUnArray();
-//		QuintoEjercicioCantidadDeDigitosNumeroAleatorio();
+		QuintoEjercicioCantidadDeDigitosNumeroAleatorio();
 //		SextoEjercicioTirarundado();
 
 	}
