@@ -28,7 +28,7 @@ public class OrdenarAlfabeticamenteString {
 		String aux = "";
 		for (int i = 0; i < array.length; i++) {
 			for (int j = i + 1; j < array.length; j++) {
-				if (array[i].compareTo(array[j]) > 1) {
+				if (array[i].compareTo(array[j]) > 0) {
 					aux = array[i];
 					array[i] = array[j];
 					array[j] = aux;
