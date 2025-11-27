@@ -53,17 +53,17 @@ public class OrdenacionDeArrayDependiendoSuCantidadDeDivisores {
 		
 		for (int i = 0; i < array.length; i++) {
 		for (int j = i + 1; j < array.length; j++) {
-			num = 1;
-			num1 = 1;
+			num = 2;
+			num1 = 2;
 			divisores = 0;
 			divisores1 = 0;
-			while (num <= array[i]) {
+			while (num < array[i]) {
 				if (array[i] % num == 0) {
 					divisores++;
 				}
 				num++;
 			}
-			while (num1 <= array[j]) {
+			while (num1 < array[j]) {
 				if (array[j] % num1 == 0) {
 					divisores1++;
 				}

@@ -50,18 +50,16 @@ public class SumaDeDiagonalSecundaria {
 	 */
 	
 	public static int MatrizdiagonalSecundaria(int m[][]) {
-		int actual = m.length;
-		int suma  = 0;
-		
+		int sumadiagonalinferior = 0;
 		for (int i = 0; i < m.length; i++) {
+			int actual = m.length - 1 - i;
 			for (int j = 0; j < m[i].length; j++) {
 				if (actual == j) {
-					suma += m[i][j];
+				sumadiagonalinferior += m[i][j];	
 				}
 			}
-			actual--;
 		}
-		return suma;
+		return sumadiagonalinferior;
 	}
 	
 }
